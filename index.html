@@ -163,6 +163,40 @@ button:active,#toque button.on{transform:translateY(3px);box-shadow:0 1px 0 #000
 #quadro{position:relative;width:min(100cqw,calc(100cqh * 1239 / 1269));aspect-ratio:1239/1269}
 #capa #quadro img{display:block;width:100%;height:100%;max-height:none}
 #capa #comecar{position:absolute;left:20%;top:78%;width:61%;height:17%;margin:0;padding:0;background:transparent;border:0;box-shadow:none;cursor:pointer}
+/* menu 3D futurista, no estilo da capa */
+#menu{background:radial-gradient(1.5px 1.5px at 20px 30px,#fff,transparent),radial-gradient(1px 1px at 90px 110px,#bfe6ff,transparent),radial-gradient(2px 2px at 150px 60px,#fff,transparent),radial-gradient(1px 1px at 60px 170px,#ffd9a0,transparent),radial-gradient(circle at 100% 0,rgba(255,150,40,.55),transparent 35%),radial-gradient(ellipse at 0 75%,rgba(150,70,255,.4),transparent 55%),radial-gradient(circle at 50% -35%,#2a8cff,#123a8c 40%,#081330 70%);background-size:190px 210px,190px 210px,190px 210px,190px 210px,100% 100%,100% 100%,100% 100%}
+#menu h1{font-size:clamp(46px,14vw,72px);-webkit-text-stroke:0;text-shadow:none;background:linear-gradient(#fff 25%,#aebbd0 55%,#fff 75%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 0 #3d4a66) drop-shadow(0 4px 0 #111a33) drop-shadow(0 0 14px #2fbfff)}
+#menu h1 span{background:linear-gradient(#fff3a0,#ffb400 55%,#ff7a00);-webkit-background-clip:text;background-clip:text;color:transparent}
+#menu .op,#menu .abas button,#menu #cenarios button{--c:#1769d6;position:relative;color:#fff;text-shadow:0 2px 2px rgba(0,0,0,.7);background:linear-gradient(rgba(255,255,255,.45),rgba(255,255,255,.08) 45%,rgba(0,0,0,.05) 50%,rgba(0,0,0,.35)),var(--c);border:3px solid #b9c7e0;border-radius:14px;box-shadow:0 0 0 2px #1b2745,0 6px 0 2px #26324f,0 9px 14px rgba(0,0,0,.6),inset 0 2px 2px rgba(255,255,255,.6),inset 0 0 12px rgba(120,220,255,.45)}
+#menu .op{margin-top:14px}
+#menu .abas{gap:10px;margin-bottom:14px}
+#menu #principais button{font-size:15px;white-space:nowrap}
+#menu .op.pri{--c:#ff9d00;color:#fff}
+#menu .op[data-modo=facil]{--c:#14a84b}
+#menu .op[data-modo=dificil]{--c:#d81f36}
+#menu .op[data-modo=dupla]{--c:#7a2fd0}
+#menu .abas button:nth-child(n){--c:#1769d6;background:linear-gradient(rgba(255,255,255,.45),rgba(255,255,255,.08) 45%,rgba(0,0,0,.05) 50%,rgba(0,0,0,.35)),var(--c)}
+#menu .abas button[aria-pressed=true]{--c:#ff9d00;color:#fff;border-color:#ffe9a8}
+#menu button:active{transform:translateY(5px)}
+#menu #duelo,#menu .ajuda{background:rgba(8,19,48,.78);border:1px solid #4fc3ff;border-radius:12px;padding:8px;box-shadow:0 0 10px rgba(79,195,255,.5)}
+#menu #cartas button,#menu .cap,#menu #fases button,#menu #quem button,#menu #itens button{--c:#1769d6;color:#fff;background:linear-gradient(rgba(255,255,255,.4),rgba(255,255,255,.06) 45%,rgba(0,0,0,.08) 50%,rgba(0,0,0,.35)),var(--c);border:3px solid #b9c7e0;border-radius:14px;box-shadow:0 0 0 2px #1b2745,0 6px 0 2px #26324f,0 9px 14px rgba(0,0,0,.6),inset 0 2px 2px rgba(255,255,255,.6),inset 0 0 12px rgba(120,220,255,.45);text-shadow:0 2px 2px rgba(0,0,0,.8)}
+#menu #cartas,#menu #cenarios,#menu #itens{gap:14px}
+#menu #quem{gap:8px;margin-bottom:12px}
+#menu #fases button,#menu .cap{margin-bottom:16px}
+#menu #fases button:nth-child(even),#menu .cap:nth-child(even){--c:#6a2fd0}
+#menu #cartas button:nth-child(1){--c:#16a34a}
+#menu #cartas button:nth-child(2){--c:#c026d3}
+#menu #cartas button:nth-child(3){--c:#ea7b16}
+#menu #cartas button:nth-child(4){--c:#0ea5e9}
+#menu #cartas button:nth-child(5){--c:#e11d62}
+#menu #cartas button:nth-child(6){--c:#4f46e5}
+#menu #cartas button:nth-child(7){--c:#4b5563}
+#menu #cartas button:nth-child(8){--c:#1c2033}
+#menu #cartas button:nth-child(9){--c:#3b0764}
+#menu #cartas button[aria-pressed=true],#menu #quem button[aria-pressed=true],#menu #itens button[aria-pressed=true],#menu #cenarios button[aria-pressed=true]{border-color:#ffd400;outline:3px solid #ffd400;outline-offset:3px;box-shadow:0 0 18px #ffd400,0 6px 0 2px #26324f}
+#menu #itens button[aria-pressed=true]{--c:#14a84b}
+#menu .cap:disabled{--c:#3a4158;color:#c4c8d8}
+#menu #itens h2{color:#8fe0ff;text-shadow:0 0 8px #2fbfff}
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,500;0,700;0,800;1,800&display=swap">
 
