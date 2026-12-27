@@ -1264,8 +1264,8 @@ function pinta(cv,id,abre,sombra){
   }
 }
 // voz de cada um: [tom da voz 0 a 2, velocidade, frequência do "bip"]
-const VOZ={luke:[1.15,1.08,420],lola:[1.65,1.12,620],teddy:[.75,.92,240],bob:[.6,.72,190],laika:[2,1.4,760],
-  ekul:[.9,.95,300],jeff:[1.4,1.3,480],mike:[.35,.82,140],sombra:[.1,.65,110],n:[1,1,330],todos:[1.4,1.15,540]};
+const VOZ={luke:[.85,1,330],lola:[1.35,.82,620],teddy:[.65,.98,240],bob:[.3,.82,160],laika:[1.7,1.55,760],
+  ekul:[.85,.8,300],jeff:[1.3,.72,480],mike:[.45,.78,140],sombra:[.1,.65,110],n:[1,1,330],todos:[1.4,1.15,540]};
 // se o aparelho tiver mais de uma voz em português, cada personagem pega uma
 const ORDEM=['n','luke','lola','teddy','bob','laika','ekul','jeff','mike','sombra','todos'];
 let semSom=false,vozAtual=null;
@@ -1279,7 +1279,11 @@ function diz(q,texto){
     const u=new SpeechSynthesisUtterance(texto.replace(/[⭐.]{3,}|⭐/g,' ')),c=VOZ[q]||VOZ.n;
     u.lang='pt-BR';u.pitch=c[0];u.rate=c[1];
     const todas=speechSynthesis.getVoices(),br=todas.filter(x=>/^pt[-_]BR/i.test(x.lang));
-    if(br.length)u.voice=br[Math.max(0,ORDEM.indexOf(q))%br.length];
+    const fem=x=>/female|feminin|luciana|francisca|maria|fernanda|let[ií]cia/i.test(x.name);
+    const masc=x=>!fem(x)&&/\bmale\b|masculin|daniel|felipe|ant[oô]nio|ricardo|donato|humberto|julio/i.test(x.name);
+    // quando o nome da voz mostra se é homem ou mulher, respeita; senão usa a voz do aparelho
+    const certas=br.filter(q==='lola'||q==='laika'?fem:q==='n'||q==='todos'?()=>true:masc);
+    if(certas.length)u.voice=certas[0];else if(br.length)u.voice=br[0];
     u.onstart=()=>{v.comecou=v.falando=true;};u.onend=u.onerror=()=>{v.falando=false;};
     vozAtual=u;speechSynthesis.speak(u);
   }catch(e){}
