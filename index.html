@@ -1326,6 +1326,12 @@ setInterval(()=>{
     passoMus++;proxMus+=.104;
   }
 },100);
+const botaoMus=document.createElement('button');
+botaoMus.style.cssText='margin:0 auto 10px;display:block;padding:12px 20px;font:700 20px inherit;font-family:inherit;border-radius:24px;border:2px solid #fff;background:#0c1022;color:#ffc83d';
+const rotulo=()=>botaoMus.textContent=semSom?'🔇 Ligar música':'🎵 Música ligada';
+botaoMus.addEventListener('click',()=>{ligaSom();semSom=!semSom;if(semSom)calaVoz();try{localStorage.setItem('wsl-mudo',semSom?'1':'0');}catch(e){}mudaMudo();rotulo();});
+rotulo();$('menu').firstElementChild.prepend(botaoMus);
+$('sairConversa').addEventListener('click',rotulo);$('pular').addEventListener('click',rotulo);
 // o navegador só libera som depois do primeiro toque
 document.addEventListener('pointerdown',()=>ligaSom(),{once:true});
 document.addEventListener('keydown',()=>ligaSom(),{once:true});
